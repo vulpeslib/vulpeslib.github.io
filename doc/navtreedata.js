@@ -25,20 +25,16 @@
 var NAVTREE =
 [
   [ "Vulpes", "index.html", [
-    [ "Install &amp; Build", "installation_instruction.html", [
+    [ "Local Install &amp; Build - Docker", "installation_instruction.html", [
       [ "VSCode extensions", "installation_instruction.html#autotoc_md1", null ],
       [ "Use the Docker from VSCode", "installation_instruction.html#autotoc_md2", null ],
       [ "Simple firsts steps", "installation_instruction.html#autotoc_md3", null ],
       [ "Installation of Vulpes on Cluster - Apptainer Image", "installation_instruction.html#autotoc_md4", [
         [ "MacOS users with M1/M2 chips", "installation_instruction.html#autotoc_md0", null ],
         [ "1. Install Vulpes on cluster", "installation_instruction.html#autotoc_md5", null ],
-        [ "2. Setup Apptainer on cluster:", "installation_instruction.html#autotoc_md6", [
-          [ "Using system-installed Apptainer (recommended)", "installation_instruction.html#autotoc_md7", null ],
-          [ "Installing a local version", "installation_instruction.html#autotoc_md8", null ]
-        ] ],
-        [ "3. Create the Apptainer definition file", "installation_instruction.html#autotoc_md10", null ],
-        [ "4. Build the image", "installation_instruction.html#autotoc_md11", null ],
-        [ "5. Run the image and compile Vulpes", "installation_instruction.html#autotoc_md12", null ]
+        [ "2. Setup Apptainer on cluster:", "installation_instruction.html#autotoc_md6", null ],
+        [ "3. Build the image", "installation_instruction.html#autotoc_md7", null ],
+        [ "4. Run the image and compile Vulpes", "installation_instruction.html#autotoc_md8", null ]
       ] ]
     ] ],
     [ "Tutorials", "tutorials.html", "tutorials" ],
@@ -105,16 +101,16 @@ var NAVTREEINDEX =
 "classvulpes_1_1la_1_1Vector.html#a79006f02c00750882ed06548a0087e74",
 "classvulpes_1_1polynomial_1_1Polynomial2D.html#ac6362cafeb66401564f73f7512258ec8",
 "classvulpes_1_1timeintegration_1_1CrankNicolsonGeneralized.html#a933e8e02cad9a5cc3483a00e40cac14a",
-"developers_guide_compile_native.html#autotoc_md126",
-"globals_vars.html",
-"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa05dd11c4de99493614058054bdaff73c",
-"namespacevulpes_1_1mpi.html#a4fae946bbd9a20a990329f93ea339909",
-"structEigen_1_1internal_1_1traits_3_01EigenVulpes_1_1OneComponentVector_3_01Idx_00_01Scalar___00_01Size___01_4_01_4.html#a55ed37d14b431142f44b28200d39bd20",
-"structvulpes_1_1geometry_1_1MeshTag.html",
-"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#ad088df03088fb916c2fc8e15821e424e",
-"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#abc3732424fbc8167397df45317e580eb",
-"structvulpes_1_1timeintegration_1_1LobattoIIIC.html#a851a29a74da9fcc4bee9672784856114",
-"structvulpes_1_1timeintegration_1_1TRBDF2IMEX.html#aabea129fcb572e111d6c9799f96908da"
+"developers_guide_compile_native.html#autotoc_md122",
+"gnn__agglomeration_8hpp.html",
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa52f1d67a21cbac57619f64d1cb48e083",
+"namespacevulpes_1_1mpi.html#a71e99bb30a1a6f821ca3c96eaa4cc4fe",
+"structEigen_1_1internal_1_1traits_3_01EigenVulpes_1_1RowMat_3_01RowId_00_01ArgType_01_4_01_4.html",
+"structvulpes_1_1geometry_1_1MeshTag.html#a383b68b20a05a73df24c25de080c200f",
+"structvulpes_1_1scipy_1_1Rectangle.html#a27ebece4951ca259715a5bd1bcda8e6c",
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann4.html",
+"structvulpes_1_1timeintegration_1_1LobattoIIIC.html#abd20f415b4488b60490dfc8dde3ee20b",
+"structvulpes_1_1timeintegration_1_1TRBDF2IMEX.html#ad30c039fbcef91414c1eb0742941570f"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

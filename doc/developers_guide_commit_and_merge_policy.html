@@ -11,11 +11,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -33,7 +29,6 @@ MathJax.Hub.Config({
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -45,7 +40,7 @@ MathJax.Hub.Config({
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -113,14 +108,15 @@ $(function(){initNavTree('developers_guide_commit_and_merge_policy.html','','');
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2vulpes_2vulpes_2doc_2developers-guide_2commit-and-merge-policy_2index"></a></p>
 <p>Welcome to the commit and merge policy documentation page for our C++ project. This document outlines our development process, ensuring that every change is high quality, well-reviewed, and aligned with our project standards.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 Overview</h1>
 <p>The commit and merge policy is designed to maintain a stable, high-quality codebase. By following these guidelines, we ensure that every commit is meaningful, every branch is purposeful, and every merge meets rigorous quality checks. This structured approach facilitates collaboration, minimizes conflicts, and helps us catch issues early in the development process.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 Feature Branch Strategy</h1>
 <p>We adopt a <b>feature branch strategy</b> for all new developments and bug fixes. Here’s how it works:</p>
+<p>The public Vulpes repository distributes official releases. Active development and contributions take place in the private development repository. If you wish to contribute, contact the Vulpes team to request access.</p>
 <ul>
-<li><b>Fork Creation:</b> From the main Github page of Vulpes, click on <em>"Fork"</em> to create your own <b>PRIVATE</b> fork &lt;your-github-name&gt;/vulpes (default options are fine).</li>
+<li><b>Fork Creation:</b> Once granted access and permission to fork, create your own <b>PRIVATE</b> fork of the private development repository and submit pull requests from your fork to that repository. Write access to the upstream repository is not required.</li>
 <li><b>Branch Creation:</b> Every new feature or bug fix should start in its own branch, created from the main branch (e.g., <span class="tt">main</span> or <span class="tt">master</span>). <br  />
 </li>
 <li><b>Naming Convention:</b> Use descriptive names such as:<ul>
@@ -131,14 +127,14 @@ Feature Branch Strategy</h1>
 </li>
 <li><b>Isolation:</b> Working in feature branches keeps changes isolated until they are ready to be merged back, minimizing disruptions to the stable codebase.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 Commit Guidelines</h1>
 <ul>
 <li><b>Code Indentation:</b> <b>Always ensure your code is properly indented and formatted before each commit.</b> Clean and consistent indentation improves readability and maintainability.</li>
 <li><b>Atomic Commits:</b> Each commit should represent a single logical change. This approach makes it easier to review code and revert changes if necessary.</li>
 <li><b>Descriptive Commit Messages:</b> Clearly explain what your commit does. Include references to issues or tickets when applicable.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 Merge Requirements</h1>
 <p>Before a feature branch can be merged into the main branch, the following checks must be successfully completed:</p>
 <ol type="1">
@@ -149,7 +145,7 @@ Merge Requirements</h1>
 <li><b>Documentation Updates:</b> Any changes that affect functionality should include corresponding updates to documentation.</li>
 </ol>
 <p>Maintaining a tidy codebase is crucial. Keeping these checks in place helps us avoid introducing bugs and maintains a high standard of code quality.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 Additional Recommendations</h1>
 <ul>
 <li><b>Continuous Integration (CI):</b> Ensure that all commits trigger our CI pipeline to automatically run tests and checks.</li>

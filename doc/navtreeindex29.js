@@ -1,10 +1,5 @@
 var NAVTREEINDEX29 =
 {
-"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#ad088df03088fb916c2fc8e15821e424e":[4,0,2,1,6,8],
-"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#aeedacbda068974d47dbf77d4361093fa":[3,0,3,1,6,3],
-"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#aeedacbda068974d47dbf77d4361093fa":[4,0,2,1,6,3],
-"structvulpes_1_1scipy_1_1Rectangle.html":[3,0,3,1,4],
-"structvulpes_1_1scipy_1_1Rectangle.html":[4,0,2,1,4],
 "structvulpes_1_1scipy_1_1Rectangle.html#a27ebece4951ca259715a5bd1bcda8e6c":[3,0,3,1,4,0],
 "structvulpes_1_1scipy_1_1Rectangle.html#a27ebece4951ca259715a5bd1bcda8e6c":[4,0,2,1,4,0],
 "structvulpes_1_1scipy_1_1Rectangle.html#a49f03200fb920e58436f680d8043300b":[3,0,3,1,4,1],
@@ -249,5 +244,10 @@ var NAVTREEINDEX29 =
 "structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#aabea129fcb572e111d6c9799f96908da":[4,0,2,10,26,4],
 "structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#ab3d73a6d59672cd83617af267c70892a":[3,0,3,12,27,6],
 "structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#ab3d73a6d59672cd83617af267c70892a":[4,0,2,10,26,6],
-"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#abc3732424fbc8167397df45317e580eb":[3,0,3,12,27,2]
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#abc3732424fbc8167397df45317e580eb":[3,0,3,12,27,2],
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#abc3732424fbc8167397df45317e580eb":[4,0,2,10,26,2],
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#ad30c039fbcef91414c1eb0742941570f":[3,0,3,12,27,7],
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#ad30c039fbcef91414c1eb0742941570f":[4,0,2,10,26,7],
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#afef0c190f172345283fb1a0494915e12":[3,0,3,12,27,9],
+"structvulpes_1_1timeintegration_1_1CeschinoKunzmann3IMEX.html#afef0c190f172345283fb1a0494915e12":[4,0,2,10,26,9]
 };

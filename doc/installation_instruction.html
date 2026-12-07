@@ -6,16 +6,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Vulpes: Install &amp; Build</title>
+<title>Vulpes: Local Install &amp; Build - Docker</title>
 <link rel="icon" href="vulpes_logo_notext_32.png" type="image/png" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -33,7 +29,6 @@ MathJax.Hub.Config({
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -45,7 +40,7 @@ MathJax.Hub.Config({
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -108,68 +103,57 @@ $(function(){initNavTree('installation_instruction.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Install &amp; Build </div></div>
+  <div class="headertitle"><div class="title">Local Install &amp; Build - Docker </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2vulpes_2vulpes_2doc_2installation-instruction_2index"></a></p>
 <ul>
-<li>Install Docker Desktop <a href="https://docs.docker.com/desktop/">link</a> and follow the instruction for your OS. To check that the installation is working try to run <span class="tt">sudo docker run hello-world</span></li>
-<li>Manage Docker as a non-root user <a href="https://docs.docker.com/engine/install/linux-postinstall/">link</a> <b>NOTE:</b> if you are on Windows this means opening the terminal with Admin privileges (with right click)</li>
-<li>Install VS Code <a href="https://code.visualstudio.com/">link</a></li>
-<li>Clone the repository <span class="tt">git clone git@github.com:vulpeslib/vulpes.git --recursive</span> <b>NOTE:</b> if you are on Windows, <b>it is much faster to clone in a folder that is owned by the WSL</b>. That is, opening the terminal on WSL and cloning in a directory that is <b>NOT</b> under <span class="tt">/mnt</span></li>
-<li>Open the repository in VSCode</li>
-<li>Install the "Docker" and "Dev Container" extension in VS Code (Open the extension panel with Ctrl+Shift+X)</li>
-<li>Should be promped to enter the <span class="tt">.devcontaier</span> when opening the <span class="tt"><a class="el" href="namespacevulpes.html">vulpes</a></span> folder. We you agree the first time VSCode will start building the Docker container automatically. It will take a few minutes.</li>
+<li>Install <a href="https://docs.docker.com/desktop/">Docker Desktop</a> (Windows/macOS) or <a href="https://docs.docker.com/engine/install/">Docker Engine</a> (Linux), following the instructions for your OS. Verify the installation with <span class="tt">docker run hello-world</span>.</li>
+<li>On Linux, configure <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker as a non-root user</a> if needed.</li>
+<li>Install <a href="https://code.visualstudio.com/">VS Code</a>.</li>
+<li>Clone the repository: <span class="tt">git clone <a href="https://github.com/vulpeslib/vulpes.git">https://github.com/vulpeslib/vulpes.git</a> --recursive</span>.<ul>
+<li><b>NOTE:</b> On Windows with WSL, cloning inside the WSL filesystem (e.g., <span class="tt">~/vulpes</span>) is generally faster than cloning under <span class="tt">/mnt/c/</span>.</li>
 </ul>
-<p>Every time you install a kernel update you may need to restart your pc to use this setup. </p>
+</li>
+<li>Open the repository in VS Code.</li>
+<li>Install the <b>Dev Containers</b> extension in VS Code (open the Extensions panel with <span class="tt">Ctrl+Shift+X</span>). The Docker extension is optional.</li>
+<li>VS Code should prompt you to reopen the project in a development container. If not, use <span class="tt">Ctrl+Shift+P</span> → <b>Dev Containers: Reopen in Container</b>. On the first launch, VS Code will build the Docker image automatically. This may take several minutes.</li>
+</ul>
+<p><b>Compiler note:</b> GCC 14 is the tested and recommended compiler for Vulpes. GCC 15 can produce suspected false-positive <span class="tt">-Warray-bounds</span> warnings in <a class="el" href="namespaceEigen.html">Eigen</a> during Release builds. The devcontainer selects GCC 14; for other environments, set <span class="tt">CC</span> to <span class="tt">gcc-14</span> and <span class="tt">CXX</span> to <span class="tt">g++-14</span> before configuring CMake. An existing CMake build directory may need to be reconfigured from scratch to select a different compiler. For Open MPI compiler wrappers, set <span class="tt">OMPI_CC=gcc-14</span> and <span class="tt">OMPI_CXX=g++-14</span>.</p>
+<p><b>Warning</b> Every time you install a kernel update you may need to restart your pc to use this setup.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
 MacOS users with M1/M2 chips</h2>
-<p>Move inside the directory and open the <span class="tt">devcontainer.json</span> file located under the hidden <span class="tt">.devcontainer</span> folder. Substitute the content of the file with the following: </p><div class="fragment"><div class="line">json</div>
-<div class="line">  // For format details, see https://aka.ms/devcontainer.json. For config options, see the</div>
-<div class="line">   // README at: https://github.com/devcontainers/templates/tree/main/src/cpp</div>
-<div class="line">   {</div>
-<div class="line">   &quot;name&quot;: &quot;Vulpes Environment&quot;,</div>
-<div class="line">   &quot;build&quot;: {</div>
-<div class="line">       &quot;dockerfile&quot;: &quot;Dockerfile&quot;,</div>
-<div class="line">       &quot;options&quot;: [&quot;--platform=linux/amd64&quot;]</div>
-<div class="line">   },</div>
-<div class="line">   &quot;runArgs&quot;: [&quot;--platform=linux/amd64&quot;],</div>
-<div class="line">   &quot;customizations&quot;: {</div>
-<div class="line">       &quot;vscode&quot;: {</div>
-<div class="line">       &quot;extensions&quot;: [</div>
-<div class="line">           &quot;ms-vscode.cpptools&quot;,</div>
-<div class="line">           &quot;ms-vscode.cpptools-extension-pack&quot;,</div>
-<div class="line">           &quot;ms-vscode.cpptools-themes&quot;,</div>
-<div class="line">           &quot;twxs.cmake&quot;,</div>
-<div class="line">           &quot;ms-vscode.cmake-tools&quot;,</div>
-<div class="line">           &quot;cheshirekow.cmake-format&quot;,</div>
-<div class="line">           &quot;foxundermoon.shell-format&quot;</div>
-<div class="line">       ]</div>
-<div class="line">       }</div>
-<div class="line">   }</div>
-<div class="line"> </div>
-<div class="line">   // Features to add to the dev container. More info: https://containers.dev/features.</div>
-<div class="line">   // &quot;features&quot;: {},</div>
-<div class="line"> </div>
-<div class="line">   // Use &#39;forwardPorts&#39; to make a list of ports inside the container available locally.</div>
-<div class="line">   // &quot;forwardPorts&quot;: [],</div>
-<div class="line"> </div>
-<div class="line">   // Use &#39;postCreateCommand&#39; to run commands after the container is created.</div>
-<div class="line">   // &quot;postCreateCommand&quot;: &quot;gcc -v&quot;,</div>
-<div class="line"> </div>
-<div class="line">   // Configure tool-specific properties.</div>
-<div class="line">   // &quot;customizations&quot;: {},</div>
-<div class="line"> </div>
-<div class="line">   // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.</div>
-<div class="line">   // &quot;remoteUser&quot;: &quot;root&quot;</div>
-<div class="line">   }</div>
-</div><!-- fragment --><p> Save and close the file.</p>
-<p><b>Build Image</b> Open VScode and select the option "Reopen in container".</p>
-<p>Proceed with the instructions in the main documentation to complete the setup and start using Vulpes. </p>
+<p>If AMD64 emulation is needed, create a machine-specific configuration ignored by Git. From the repository root, create the local configuration directory:</p>
+<div class="fragment"><div class="line">mkdir -p .devcontainer/local</div>
+</div><!-- fragment --><p>Create <span class="tt">.devcontainer/local/devcontainer.json</span> with the following content:</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;name&quot;: &quot;Vulpes Environment (macOS)&quot;,</div>
+<div class="line">  &quot;build&quot;: {</div>
+<div class="line">    &quot;dockerfile&quot;: &quot;../Dockerfile&quot;,</div>
+<div class="line">    &quot;target&quot;: &quot;dev&quot;,</div>
+<div class="line">    &quot;options&quot;: [&quot;--platform=linux/amd64&quot;]</div>
+<div class="line">  },</div>
+<div class="line">  &quot;runArgs&quot;: [&quot;--platform=linux/amd64&quot;],</div>
+<div class="line">  &quot;customizations&quot;: {</div>
+<div class="line">    &quot;vscode&quot;: {</div>
+<div class="line">      &quot;extensions&quot;: [</div>
+<div class="line">        &quot;ms-vscode.cpptools&quot;,</div>
+<div class="line">        &quot;ms-vscode.cpptools-extension-pack&quot;,</div>
+<div class="line">        &quot;ms-vscode.cpptools-themes&quot;,</div>
+<div class="line">        &quot;ms-vscode.cmake-tools&quot;,</div>
+<div class="line">        &quot;cheshirekow.cmake-format&quot;,</div>
+<div class="line">        &quot;foxundermoon.shell-format&quot;</div>
+<div class="line">      ]</div>
+<div class="line">    }</div>
+<div class="line">  },</div>
+<div class="line">  &quot;remoteUser&quot;: &quot;ubuntu&quot;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><b>Build Image</b> Open VSCode, select "Reopen in Container", and select the local devcontainer configuration.</p>
+<p>Proceed with the instructions in the main documentation to complete the setup and start using Vulpes.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 VSCode extensions</h1>
 <p>Relevant VSCode extensions in the remote container should be automatically installed.</p>
-<p>In settings (File &gt; Preferences &gt; Settings) search "Clang_format_style" and set <span class="tt"><a href="file:/workspaces/vulpes/.clang-format">file:/workspaces/vulpes/.clang-format</a></span>. Then you can format with Ctrl+Shift+I.</p>
+<p>In settings (File &gt; Preferences &gt; Settings) search <span class="tt">C_Cpp.clang_format_style</span> and set <span class="tt">file</span> so the C/C++ extension discovers the repository's <span class="tt">.clang-format</span> automatically. Then you can format with Ctrl+Shift+I.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Use the Docker from VSCode</h1>
 <ul>
@@ -178,11 +162,10 @@ Use the Docker from VSCode</h1>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Simple firsts steps</h1>
-<p>If you want to jump directly into the code your first step can be something like</p>
-<div class="fragment"><div class="line">mkdir build</div>
-<div class="line">cmake .. -DCMAKE_BUILD_TYPE=&lt;Release&gt;</div>
-<div class="line">make -j&lt;n_jobs&gt;</div>
-</div><!-- fragment --><p>To test the code </p><div class="fragment"><div class="line">ctest -j&lt;n_jobs&gt;</div>
+<p>If you want to jump directly into the code, run from the repository root:</p>
+<div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">cmake --build build -j2</div>
+</div><!-- fragment --><p>To test the code </p><div class="fragment"><div class="line">ctest --test-dir build -j2 --output-on-failure</div>
 </div><!-- fragment --><p>To check the failure of a test, you can run the single executable in the <span class="tt">tests</span> folder.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Installation of Vulpes on Cluster - Apptainer Image</h1>
@@ -192,73 +175,21 @@ Installation of Vulpes on Cluster - Apptainer Image</h1>
 <div class="line">cd vulpes</div>
 </div><!-- fragment --> <h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 2. Setup Apptainer on cluster:</h2>
-<p>You can use either the system-installed Apptainer (recommended) or install a local version.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
-Using system-installed Apptainer (recommended)</h3>
-<p>In order to use the local installation, you just need to run: </p><div class="fragment"><div class="line">/opt/mox/apptainer/bin/apptainer &lt;commands&gt;</div>
-</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
-Installing a local version</h3>
-<p>In order to setup you local installation, run the following commands </p><div class="fragment"><div class="line">cd </div>
-<div class="line">mkdir opt</div>
-<div class="line">mkdir opt/apptainer</div>
-<div class="line">curl -s https://raw.githubusercontent.com/apptainer/apptainer/main/tools/install-unprivileged.sh | \ bash -s - ~/opt/apptainer</div>
-</div><!-- fragment --><p> With this command you install a local version of Apptainer, you can use the Apptainer commands by running: </p><div class="fragment"><div class="line">/opt/apptainer/bin/apptainer &lt;command&gt;</div>
-</div><!-- fragment --> <hr  />
-<p> See <a href="https://apptainer.org/docs/user/latest/index.html">Apptainer User Guide</a> for full documentation. </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
-3. Create the Apptainer definition file</h2>
-<p>Navigate to the repository and create the folder for the definition file: </p><div class="fragment"><div class="line">mkdir .apptainer</div>
-<div class="line">cd .apptainer</div>
-</div><!-- fragment --><p> Create the a file called <span class="tt">vulpes.def</span> </p><div class="fragment"><div class="line">vim vulpes.def</div>
-</div><!-- fragment --><p> and paste the following code: </p><div class="fragment"><div class="line">Bootstrap: docker</div>
-<div class="line">From: ubuntu:26.04</div>
-<div class="line"> </div>
-<div class="line">%post</div>
-<div class="line">apt-get update &amp;&amp; apt-get upgrade -y</div>
-<div class="line"> </div>
-<div class="line">apt-get install -y build-essential python3-pip wget cmake git lcov</div>
-<div class="line">apt-get install -y clang-tidy-18 clang-format-18</div>
-<div class="line">apt-get install -y openmpi-bin libopenmpi-dev libopenblas-dev</div>
-<div class="line">apt-get install -y libhypre-dev petsc-dev</div>
-<div class="line">apt-get install -y libgmp-dev</div>
-<div class="line">apt-get install -y libscotchparmetis-dev</div>
-<div class="line">apt-get install -y vtk9 libvtk9-dev</div>
-<div class="line">apt-get install -y libboost-dev libboost-serialization-dev</div>
-<div class="line">apt-get install -y cppcheck</div>
-<div class="line">apt-get install -y doxygen pdf2svg graphviz</div>
-<div class="line">apt-get install -y xsltproc</div>
-<div class="line">apt-get install -y shfmt</div>
-<div class="line"> </div>
-<div class="line">rm -rf /var/lib/apt/lists/*</div>
-<div class="line"> </div>
-<div class="line"># pip</div>
-<div class="line">pip3 install cmakelang --break-system-packages</div>
-<div class="line"> </div>
-<div class="line">%environment</div>
-<div class="line">    export PATH=/usr/local/bin:$PATH</div>
-<div class="line">    export OMPI_ALLOW_RUN_AS_ROOT=1</div>
-<div class="line">    export OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1</div>
-<div class="line">    export OMP_NUM_THREADS=1</div>
-<div class="line">    export OPENBLAS_NUM_THREADS=1</div>
-<div class="line"> </div>
-<div class="line">%labels</div>
-<div class="line">    Author &quot;Nicola De March&quot;</div>
-<div class="line">    Description &quot;Container Apptainer equivalent to Dockerfile&quot;</div>
-<div class="line"> </div>
-<div class="line">%help</div>
-<div class="line">    This container </div>
-</div><!-- fragment --> <h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
-4. Build the image</h2>
-<div class="fragment"><div class="line">/opt/mox/apptainer/bin/apptainer build vulpes_apptainer.sif vulpes.def</div>
-</div><!-- fragment --><p> This creates <span class="tt">vulpes_apptainer.sif</span>, which can be used on any cluster with Apptainer/Singularity installed.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
-5. Run the image and compile Vulpes</h2>
-<p>Start the container: </p><div class="fragment"><div class="line">/opt/mox/apptainer/bin/apptainer exec vulpes_apptainer.sif bash</div>
-</div><!-- fragment --><p> then the terminal should transform into an Apptainer terminal. Navigate to the base directory of Vulpes and start the compilation (see the <a href="https://vulpeslib.github.io/md__2____w_2vulpes_2vulpes_2doc_2developers-guide_2developer-setup_2index.html">Vulpes Documentation</a>): </p><div class="fragment"><div class="line">mkdir build</div>
-<div class="line">cd build</div>
-<div class="line">cmake .. -DCMAKE_BUILD_TYPE=Release</div>
-<div class="line">make -j2</div>
-</div><!-- fragment --><p> Test the installation: </p><div class="fragment"><div class="line">ctest -j2</div>
+<p>You need to have apptainer installed on your HPC system </p><div class="fragment"><div class="line"># Check version to confirm installation</div>
+<div class="line">apptainer --version</div>
+</div><!-- fragment --><p> If Apptainer is unavailable, consult your cluster's documentation or the <a href="https://apptainer.org/docs/admin/main/installation.html">official Apptainer installation guide</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+3. Build the image</h2>
+<p>From the repository root: </p><div class="fragment"><div class="line">apptainer build .apptainer/vulpes_apptainer.sif .apptainer/vulpes.def</div>
+</div><!-- fragment --><p> This creates <span class="tt">.apptainer/vulpes_apptainer.sif</span>, which can be used on compatible systems with Apptainer installed.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+4. Run the image and compile Vulpes</h2>
+<p>Start the container from the repository root: </p><div class="fragment"><div class="line">apptainer exec .apptainer/vulpes_apptainer.sif bash</div>
+</div><!-- fragment --><p> then the terminal should transform into an Apptainer terminal.</p>
+<p>From the repository root inside the container, start the compilation (see the <a href="https://vulpeslib.github.io/md__2____w_2vulpes_2vulpes_2doc_2developers-guide_2developer-setup_2index.html">Vulpes Documentation</a>):</p>
+<div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">cmake --build build -j2</div>
+</div><!-- fragment --><p> Test the installation: </p><div class="fragment"><div class="line">ctest --test-dir build -j2 --output-on-failure</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

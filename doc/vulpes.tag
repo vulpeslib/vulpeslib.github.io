@@ -339,6 +339,25 @@
     <namespace>vulpes::datastructure</namespace>
   </compound>
   <compound kind="file">
+    <name>tensor.hpp</name>
+    <path>/__w/vulpes/vulpes/vulpes/datastructure/</path>
+    <filename>datastructure_2tensor_8hpp.html</filename>
+    <class kind="class">vulpes::datastructure::TriMatrix</class>
+    <class kind="class">vulpes::datastructure::TetraTensor</class>
+    <namespace>vulpes</namespace>
+    <namespace>vulpes::datastructure</namespace>
+  </compound>
+  <compound kind="file">
+    <name>tensor.hpp</name>
+    <path>/__w/vulpes/vulpes/vulpes/la/</path>
+    <filename>la_2tensor_8hpp.html</filename>
+    <includes id="petsc__utils_8hpp" name="petsc_utils.hpp" local="yes" import="no" module="no" objc="no">vulpes/la/petsc_utils.hpp</includes>
+    <includes id="mpi__wrappers_8hpp" name="mpi_wrappers.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/mpi_wrappers.hpp</includes>
+    <class kind="class">vulpes::la::Tensor</class>
+    <namespace>vulpes</namespace>
+    <namespace>vulpes::la</namespace>
+  </compound>
+  <compound kind="file">
     <name>dof_handler.hpp</name>
     <path>/__w/vulpes/vulpes/vulpes/dofs/</path>
     <filename>dof__handler_8hpp.html</filename>
@@ -924,6 +943,7 @@
     <filename>parallel__mesh_8hpp.html</filename>
     <includes id="numbering_8hpp" name="numbering.hpp" local="yes" import="no" module="no" objc="no">vulpes/dofs/numbering.hpp</includes>
     <includes id="mpi__wrappers_8hpp" name="mpi_wrappers.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/mpi_wrappers.hpp</includes>
+    <includes id="pcout_8hpp" name="pcout.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/pcout.hpp</includes>
     <includes id="profiler_8hpp" name="profiler.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/profiler.hpp</includes>
     <includes id="vvutils_8hpp" name="vvutils.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/vvutils.hpp</includes>
     <class kind="class">vulpes::geometry::ParallelMesh</class>
@@ -1049,25 +1069,6 @@
     <includes id="mpi__wrappers_8hpp" name="mpi_wrappers.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/mpi_wrappers.hpp</includes>
     <includes id="pcout_8hpp" name="pcout.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/pcout.hpp</includes>
     <class kind="class">vulpes::la::SparseMatrix</class>
-    <namespace>vulpes</namespace>
-    <namespace>vulpes::la</namespace>
-  </compound>
-  <compound kind="file">
-    <name>tensor.hpp</name>
-    <path>/__w/vulpes/vulpes/vulpes/datastructure/</path>
-    <filename>datastructure_2tensor_8hpp.html</filename>
-    <class kind="class">vulpes::datastructure::TriMatrix</class>
-    <class kind="class">vulpes::datastructure::TetraTensor</class>
-    <namespace>vulpes</namespace>
-    <namespace>vulpes::datastructure</namespace>
-  </compound>
-  <compound kind="file">
-    <name>tensor.hpp</name>
-    <path>/__w/vulpes/vulpes/vulpes/la/</path>
-    <filename>la_2tensor_8hpp.html</filename>
-    <includes id="petsc__utils_8hpp" name="petsc_utils.hpp" local="yes" import="no" module="no" objc="no">vulpes/la/petsc_utils.hpp</includes>
-    <includes id="mpi__wrappers_8hpp" name="mpi_wrappers.hpp" local="yes" import="no" module="no" objc="no">vulpes/utils/mpi_wrappers.hpp</includes>
-    <class kind="class">vulpes::la::Tensor</class>
     <namespace>vulpes</namespace>
     <namespace>vulpes::la</namespace>
   </compound>
@@ -30008,7 +30009,7 @@
   </compound>
   <compound kind="page">
     <name>installation_instruction</name>
-    <title>Install &amp; Build</title>
+    <title>Local Install &amp; Build - Docker</title>
     <filename>installation_instruction.html</filename>
     <docanchor file="installation_instruction.html" title="/__w/vulpes/vulpes/doc/installation-instruction/index.md">md__2____w_2vulpes_2vulpes_2doc_2installation-instruction_2index</docanchor>
   </compound>

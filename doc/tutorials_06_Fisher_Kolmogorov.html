@@ -11,11 +11,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -33,7 +29,6 @@ MathJax.Hub.Config({
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -45,7 +40,7 @@ MathJax.Hub.Config({
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -115,7 +110,7 @@ $(function(){initNavTree('tutorials_06_Fisher_Kolmogorov.html','',''); });
 <p>Author: Nicola De March <a href="#" onclick="location.href='mai'+'lto:'+'nic'+'ol'+'a.d'+'em'+'arc'+'h@'+'pol'+'im'+'i.i'+'t'; return false;">nicol<span class="obfuscator">.nosp@m.</span>a.de<span class="obfuscator">.nosp@m.</span>march<span class="obfuscator">.nosp@m.</span>@pol<span class="obfuscator">.nosp@m.</span>imi.i<span class="obfuscator">.nosp@m.</span>t</a></p>
 <p>This tutorial discusses the specific formulation currently assembled in Vulpes in <a href="examples/assembly/fisher-kolmogorov/fk_assembly.hpp">examples/assembly/fisher-kolmogorov/fk_assembly.hpp</a>, for both the Fisher-Kolmogorov and the modified Fisher-Kolmogorov models.</p>
 <p>The diffusion part is the interior penalty DG Laplacian of <a class="el" href="tutorials_02_Laplacian_Assembly.html">02_Laplacian_Assembly.md</a>, with the flux \(\mathbf{D}\nabla u\) in place of \(\nabla u\).</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 1) DG Formulation of Fisher-Kolmogorov</h1>
 <p>Consider the problem</p>
 <p class="formulaDsp">
@@ -150,7 +145,7 @@ R(u) = \alpha |u| - \alpha |u|\,u \quad \text{(modified)}.
 <td class="markdownTableBodyNone">modified  </td><td class="markdownTableBodyNone">\(A_{diff}\)  </td><td class="markdownTableBodyNone">\(\int_K \alpha\, \lvert u^*\rvert\, u\, v\)  </td><td class="markdownTableBodyNone">\(\int_K \alpha\,\lvert u^*\rvert\, v\)  </td></tr>
 </table>
 <p>In the modified model \(|u^*|\) is evaluated at the quadrature nodes, not on the modal coefficients.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 2) Code Notations in the Fisher-Kolmogorov Example</h1>
 <p>From <a href="examples/assembly/fisher-kolmogorov/fk_assembly.hpp">examples/assembly/fisher-kolmogorov/fk_assembly.hpp</a>, the current code defines:</p>
 <ul>
@@ -213,10 +208,10 @@ bc =
 <p>The model and the dimension are selected at compile time in <a href="examples/assembly/fisher-kolmogorov/fk_physics.hpp">examples/assembly/fisher-kolmogorov/fk_physics.hpp</a>:</p>
 <div class="fragment"><div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> std::size_t dim = 3;       <span class="comment">// 2 or 3</span></div>
 <div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> modified_fk = <span class="keyword">false</span>;  <span class="comment">// true: modified Fisher-Kolmogorov</span></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 3) Run</h1>
 <p>From the build directory.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Brain simulation</h2>
 <div class="fragment"><div class="line">mpirun -n 4 ./fk_main ../examples/assembly/fisher-kolmogorov/fk_main_parameters.json [order] [mesh_file]</div>
 </div><!-- fragment --><p>To run on a brain mesh, set in the JSON file the mesh and a seed problem (homogeneous Neumann data):</p>
@@ -226,7 +221,7 @@ Brain simulation</h2>
 <div class="line">  &quot;seed&quot;: { &quot;center&quot;: [0.0, -60.0, -18.0], &quot;sigma&quot;: 10.0 }</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>Output is written under <span class="tt">output/fk_main/</span> and includes solution snapshots (<span class="tt">.pvtu</span>) and the time history of the total amount of \(u\).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Convergence test</h2>
 <div class="fragment"><div class="line">mpirun -n 4 ./fk_main_convergence ../examples/assembly/fisher-kolmogorov/fk_main_convergence_parameters.json [order]</div>
 </div><!-- fragment --><p>The problem (<span class="tt">sine</span> by default, with exact solution) is solved on the meshes listed in <span class="tt">mesh.files</span>. The \(L^2\) and \(H^1\)-seminorm errors and the convergence table are written under <span class="tt">output/fk_convergence/</span>. </p>

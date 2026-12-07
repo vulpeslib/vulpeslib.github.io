@@ -1,7 +1,5 @@
 var NAVTREEINDEX24 =
 {
-"globals_vars.html":[5,1,1],
-"gnn__agglomeration_8cpp.html":[5,0,1,4,0,2],
 "gnn__agglomeration_8hpp.html":[5,0,1,4,0,3],
 "gnn__agglomeration_8hpp_source.html":[5,0,1,4,0,3],
 "gnn__graph_8cpp.html":[5,0,1,4,0,4],
@@ -17,16 +15,13 @@ var NAVTREEINDEX24 =
 "installation_instruction.html":[0],
 "installation_instruction.html#autotoc_md0":[0],
 "installation_instruction.html#autotoc_md1":[0,0],
-"installation_instruction.html#autotoc_md10":[0,3,3],
-"installation_instruction.html#autotoc_md11":[0,3,4],
-"installation_instruction.html#autotoc_md12":[0,3,5],
 "installation_instruction.html#autotoc_md2":[0,1],
 "installation_instruction.html#autotoc_md3":[0,2],
 "installation_instruction.html#autotoc_md4":[0,3],
 "installation_instruction.html#autotoc_md5":[0,3,1],
 "installation_instruction.html#autotoc_md6":[0,3,2],
-"installation_instruction.html#autotoc_md7":[0,3,2,0],
-"installation_instruction.html#autotoc_md8":[0,3,2,1],
+"installation_instruction.html#autotoc_md7":[0,3,3],
+"installation_instruction.html#autotoc_md8":[0,3,4],
 "integrator__base_8hpp.html":[5,0,1,0,2],
 "integrator__base_8hpp_source.html":[5,0,1,0,2],
 "integrator__qfree_8hpp.html":[5,0,1,0,3],
@@ -249,5 +244,10 @@ var NAVTREEINDEX24 =
 "namespacevulpes_1_1fe.html#ac46f88747dc568847a3a587bde0231a4":[3,0,3,4,88],
 "namespacevulpes_1_1fe.html#ac7a3350353c82d9dda0ea0ce38d37a22":[3,0,3,4,57],
 "namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62f":[3,0,3,4,66],
-"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa000c668d9188fd4be6af9ccd77761b76":[3,0,3,4,66,11]
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa000c668d9188fd4be6af9ccd77761b76":[3,0,3,4,66,11],
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa05dd11c4de99493614058054bdaff73c":[3,0,3,4,66,7],
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa30366acf17ea86ca9e5012ecd382dfd1":[3,0,3,4,66,5],
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa3d4fa5052a332e53b088c83e31d64091":[3,0,3,4,66,9],
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa42f5f9e73ecca69ea8877f0ef7db282a":[3,0,3,4,66,0],
+"namespacevulpes_1_1fe.html#ac833b81cb5314629af970858c8e6b62fa4d35240e7133f9979cf52324e593c874":[3,0,3,4,66,10]
 };
