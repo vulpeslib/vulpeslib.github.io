@@ -26,11 +26,11 @@ var NAVTREE =
 [
   [ "Vulpes", "index.html", [
     [ "Local Install &amp; Build - Docker", "installation_instruction.html", [
+      [ "macOS with Apple Silicon (M1/M2/M3/M4)", "installation_instruction.html#autotoc_md0", null ],
       [ "VSCode extensions", "installation_instruction.html#autotoc_md1", null ],
       [ "Use the Docker from VSCode", "installation_instruction.html#autotoc_md2", null ],
       [ "Simple firsts steps", "installation_instruction.html#autotoc_md3", null ],
       [ "Installation of Vulpes on Cluster - Apptainer Image", "installation_instruction.html#autotoc_md4", [
-        [ "MacOS users with M1/M2 chips", "installation_instruction.html#autotoc_md0", null ],
         [ "1. Install Vulpes on cluster", "installation_instruction.html#autotoc_md5", null ],
         [ "2. Setup Apptainer on cluster:", "installation_instruction.html#autotoc_md6", null ],
         [ "3. Build the image", "installation_instruction.html#autotoc_md7", null ],

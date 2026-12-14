@@ -9,7 +9,7 @@ var searchData=
   ['where_20to_20work_6',['Where to work?',['../developers_guide_compile_options.html#autotoc_md130',1,'']]],
   ['wise_20assembly_20matching_20the_20vulpes_20code_7',['4) Cell-wise Assembly Matching the Vulpes Code',['../tutorials_05_Shallow_Water_DG.html#autotoc_md82',1,'']]],
   ['with_20a_20the_20profiler_20class_8',['3. Profiling with a the Profiler class',['../developers_guide_profiling.html#autotoc_md138',1,'']]],
-  ['with_20m1_20m2_20chips_9',['MacOS users with M1/M2 chips',['../installation_instruction.html#autotoc_md0',1,'']]],
+  ['with_20apple_20silicon_20m1_20m2_20m3_20m4_9',['macOS with Apple Silicon (M1/M2/M3/M4)',['../installation_instruction.html#autotoc_md0',1,'']]],
   ['with_20two_20materials_10',['Example: a cube with two materials',['../tutorials_07_Mesh_Agglomeration.html#autotoc_md114',1,'']]],
   ['with_20valgrind_20callgrind_20and_20kcachegrind_11',['1. Profiling with Valgrind Callgrind and KCachegrind',['../developers_guide_profiling.html#autotoc_md135',1,'']]],
   ['work_12',['Where to work?',['../developers_guide_compile_options.html#autotoc_md130',1,'']]],

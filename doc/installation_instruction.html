@@ -121,35 +121,22 @@ $(function(){initNavTree('installation_instruction.html','',''); });
 </ul>
 <p><b>Compiler note:</b> GCC 14 is the tested and recommended compiler for Vulpes. GCC 15 can produce suspected false-positive <span class="tt">-Warray-bounds</span> warnings in <a class="el" href="namespaceEigen.html">Eigen</a> during Release builds. The devcontainer selects GCC 14; for other environments, set <span class="tt">CC</span> to <span class="tt">gcc-14</span> and <span class="tt">CXX</span> to <span class="tt">g++-14</span> before configuring CMake. An existing CMake build directory may need to be reconfigured from scratch to select a different compiler. For Open MPI compiler wrappers, set <span class="tt">OMPI_CC=gcc-14</span> and <span class="tt">OMPI_CXX=g++-14</span>.</p>
 <p><b>Warning</b> Every time you install a kernel update you may need to restart your pc to use this setup.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-MacOS users with M1/M2 chips</h2>
-<p>If AMD64 emulation is needed, create a machine-specific configuration ignored by Git. From the repository root, create the local configuration directory:</p>
-<div class="fragment"><div class="line">mkdir -p .devcontainer/local</div>
-</div><!-- fragment --><p>Create <span class="tt">.devcontainer/local/devcontainer.json</span> with the following content:</p>
-<div class="fragment"><div class="line">{</div>
-<div class="line">  &quot;name&quot;: &quot;Vulpes Environment (macOS)&quot;,</div>
-<div class="line">  &quot;build&quot;: {</div>
-<div class="line">    &quot;dockerfile&quot;: &quot;../Dockerfile&quot;,</div>
-<div class="line">    &quot;target&quot;: &quot;dev&quot;,</div>
-<div class="line">    &quot;options&quot;: [&quot;--platform=linux/amd64&quot;]</div>
-<div class="line">  },</div>
-<div class="line">  &quot;runArgs&quot;: [&quot;--platform=linux/amd64&quot;],</div>
-<div class="line">  &quot;customizations&quot;: {</div>
-<div class="line">    &quot;vscode&quot;: {</div>
-<div class="line">      &quot;extensions&quot;: [</div>
-<div class="line">        &quot;ms-vscode.cpptools&quot;,</div>
-<div class="line">        &quot;ms-vscode.cpptools-extension-pack&quot;,</div>
-<div class="line">        &quot;ms-vscode.cpptools-themes&quot;,</div>
-<div class="line">        &quot;ms-vscode.cmake-tools&quot;,</div>
-<div class="line">        &quot;cheshirekow.cmake-format&quot;,</div>
-<div class="line">        &quot;foxundermoon.shell-format&quot;</div>
-<div class="line">      ]</div>
-<div class="line">    }</div>
-<div class="line">  },</div>
-<div class="line">  &quot;remoteUser&quot;: &quot;ubuntu&quot;</div>
-<div class="line">}</div>
-</div><!-- fragment --><p><b>Build Image</b> Open VSCode, select "Reopen in Container", and select the local devcontainer configuration.</p>
-<p>Proceed with the instructions in the main documentation to complete the setup and start using Vulpes.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+macOS with Apple Silicon (M1/M2/M3/M4)</h1>
+<ol type="1">
+<li>Install Docker Desktop for Apple Silicon.</li>
+<li>Install VS Code.</li>
+<li>Start Docker Desktop before opening VS Code.</li>
+<li>In Docker Desktop settings, select the Apple Virtualization framework and enable Rosetta for x86_64/amd64 emulation.</li>
+<li>Open the Vulpes repository in VS Code.</li>
+<li>Install the Dev Containers extension.</li>
+<li>Press Cmd+Shift+P.</li>
+<li>Select "Dev Containers: Reopen in Container".</li>
+<li>Select "Vulpes Environment - macOS Apple Silicon".</li>
+<li>Wait for the container build to complete.</li>
+</ol>
+<p>The configuration is provided in <span class="tt">.devcontainer/macOS-AppleSilicon/</span>.</p>
+<p>No manual library installation or local configurationis required.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 VSCode extensions</h1>
 <p>Relevant VSCode extensions in the remote container should be automatically installed.</p>
