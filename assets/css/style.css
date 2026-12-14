@@ -425,6 +425,36 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pub__tag { border-style: dashed; }
 .pubs__empty { color: var(--text-faint); }
 
+/* ---------------- Cite ---------------- */
+
+.cite {
+  margin: 56px 0 0;
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad) border-box;
+  border: 1px solid transparent;
+}
+.cite__title { margin: 0; font-size: 20px; }
+.cite__lead { margin: 4px 0 14px; color: var(--text-dim); font-size: 15px; }
+.cite__ref { margin: 0; font-size: 15.5px; line-height: 1.6; }
+.cite__ref em { color: var(--text); font-style: normal; font-weight: 600; }
+.cite__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cite__links a {
+  font: 500 12px var(--mono);
+  padding: 3px 9px; border-radius: 6px;
+  border: 1px solid var(--line-strong); color: var(--text-dim);
+}
+.cite__links a:hover { color: var(--text); border-color: var(--blue); text-decoration: none; }
+.cite__bib { margin-top: 16px; }
+.cite__bib summary {
+  cursor: pointer; color: var(--text-dim);
+  font: 600 13px var(--mono); letter-spacing: .06em;
+}
+.cite__bib summary:hover { color: var(--text); }
+.cite__bib .code { margin-top: 10px; white-space: pre; }
+
 /* ---------------- Team ---------------- */
 
 .team {
@@ -533,6 +563,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .quickstart { padding: 22px; }
   .code { padding-top: 44px; }
   .pub { grid-template-columns: 1fr; gap: 6px; padding: 18px; }
+  .cite { padding: 20px; }
+  .cite__bib .code { padding-top: 44px; }
   .team { grid-template-columns: 1fr; gap: 10px; }
   .team--pi { grid-template-columns: 1fr; }
   .contributors ul { columns: 1; }

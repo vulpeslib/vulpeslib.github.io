@@ -437,6 +437,59 @@
       pubList.appendChild(el("li", { className: "pubs__empty", text: "The list of publications could not be loaded." }));
     });
 
+  /* ---------------- Cite ---------------- */
+  /* First entry of assets/data/citation.bib: formatted reference, links and
+   * the BibTeX entry as written in the file (comments removed). */
+
+  var CITE_FILE = "assets/data/citation.bib";
+  var citeRef = document.getElementById("citeRef");
+
+  // Text of the first @entry{...} of src, from '@' to its closing brace
+  function firstEntryText(src) {
+    var re = /@(\w+)\s*\{/g, m;
+    while ((m = re.exec(src))) {
+      if (/^(comment|preamble|string)$/i.test(m[1])) continue;
+      var i = re.lastIndex, depth = 1;
+      while (i < src.length && depth > 0) {
+        if (src[i] === "{") depth++; else if (src[i] === "}") depth--;
+        i++;
+      }
+      return src.slice(m.index, i);
+    }
+    return "";
+  }
+
+  if (citeRef) {
+    fetch(CITE_FILE, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (text) {
+        var entries = parseBibtex(text);
+        if (!entries.length) throw new Error("empty");
+        var p = toPublication(entries[0]);
+        citeRef.textContent = "";
+        citeRef.appendChild(document.createTextNode(p.authors + ". "));
+        citeRef.appendChild(el("em", { text: p.title }));
+        var where = p.venue && p.venue !== "arXiv preprint" ? p.venue : (p.arxiv ? "arXiv:" + p.arxiv : p.venue);
+        citeRef.appendChild(document.createTextNode(". " + (where ? where + ", " : "") + (p.year || "") + "."));
+        var links = document.getElementById("citeLinks");
+        if (p.doi) links.appendChild(el("a", { href: "https://doi.org/" + p.doi, text: "DOI" }));
+        if (p.arxiv) links.appendChild(el("a", { href: "https://arxiv.org/abs/" + p.arxiv, text: "arXiv:" + p.arxiv }));
+        if (p.url) links.appendChild(el("a", { href: p.url, text: "Link" }));
+        document.getElementById("citeBib").textContent = firstEntryText(text);
+      })
+      .catch(function () {
+        citeRef.textContent = "The reference could not be loaded.";
+      });
+
+    document.getElementById("citeCopy").addEventListener("click", function () {
+      var btn = this;
+      navigator.clipboard.writeText(document.getElementById("citeBib").textContent).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      });
+    });
+  }
+
   /* ---------------- Team ---------------- */
 
   var ICON_WEB = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -471,7 +524,7 @@
 
   /* ---------------- Misc ---------------- */
 
-  document.querySelectorAll(".code__copy").forEach(function (btn) {
+  document.querySelectorAll(".code__copy:not(#citeCopy)").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var code = btn.parentElement.querySelector("code").innerText
         .split("\n").filter(function (l) { return !/^\s*#/.test(l); }).join("\n");

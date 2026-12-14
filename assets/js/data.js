@@ -62,8 +62,15 @@ window.VULPES = {
       link: "doc/tutorials_02_Laplacian_Assembly.html",
     },
     {
-      title: "Material-aware agglomeration",
-      caption: "Segregated 3D agglomeration driven by material tags.",
+      title: "3D linear elasticity on polyhedral meshes",
+      caption: "Solution of a 3D linear elasticity problem on polygonal meshes.",
+      image: "assets/img/gallery/elas_shear_example_p3.png",
+      video: "",
+      link: "doc/tutorials/03_Elasticity_Assembly.md",
+    },
+    {
+      title: "A tool for material-aware agglomeration",
+      caption: "A ready-to-use agglomeration tool for 2D/3D polyhedral meshes with different materials.",
       image: "assets/img/gallery/agglomeration-3d.jpg",
       video: "",
       link: "doc/tutorials_07_Mesh_Agglomeration.html",
