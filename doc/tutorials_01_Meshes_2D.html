@@ -11,11 +11,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -33,7 +29,6 @@ MathJax.Hub.Config({
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -45,7 +40,7 @@ MathJax.Hub.Config({
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -117,7 +112,7 @@ $(function(){initNavTree('tutorials_01_Meshes_2D.html','',''); });
 <p>The executable expects:</p>
 <div class="fragment"><div class="line">./lap_dg_2d_main &lt;order&gt; &lt;nlvls&gt; &lt;mesh_kind&gt;</div>
 </div><!-- fragment --><p>where <span class="tt">mesh_kind</span> selects the family of meshes used in the Laplacian DG test.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Quick Summary</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -145,7 +140,7 @@ Quick Summary</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">voronoi_periodic</span>  </td><td class="markdownTableBodyNone">Periodic Voronoi-like polygonal meshes  </td><td class="markdownTableBodyNone">Periodic  </td><td class="markdownTableBodyNone">Read from <span class="tt">test/data/mesh/mesh_periodic_p*.vtu</span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 General Notes</h1>
 <ul>
 <li><span class="tt">order</span> is the DG polynomial degree.</li>
@@ -153,7 +148,7 @@ General Notes</h1>
 <li>For most non-periodic families, the example builds a sequence of meshes and reports the error on each one.</li>
 <li>The periodic families are used to test the same Laplacian discretization when the domain is periodic and the solution is determined up to a constant.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 1. tria</h1>
 <p>Structured Cartesian meshes on <span class="tt">[0,1] x [0,1]</span>, split into triangles.</p>
 <ul>
@@ -165,7 +160,7 @@ General Notes</h1>
 <p><img src="figs/tria3.png" alt="Structured triangular mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = tria</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 2. sqr</h1>
 <p>Structured Cartesian meshes on <span class="tt">[0,1] x [0,1]</span>, using square cells.</p>
 <ul>
@@ -177,7 +172,7 @@ General Notes</h1>
 <p><img src="figs/sqr3.png" alt="Structured triangular mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = sqr</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 3. poly_meshes</h1>
 <p>Pre-saved polygonal meshes loaded from disk.</p>
 <ul>
@@ -189,7 +184,7 @@ General Notes</h1>
 <p><img src="figs/poly_meshes3.png" alt="Polygonal mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = poly_meshes</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 4. kway_kmeans</h1>
 <p>Agglomerated polygonal meshes produced by direct k-way partitioning with k-means.</p>
 <ul>
@@ -201,7 +196,7 @@ General Notes</h1>
 <p><img src="figs/kway_kmeans2.png" alt="Agglomerated mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = kway_kmeans</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 5. kway_metis</h1>
 <p>Agglomerated polygonal meshes produced by direct k-way partitioning with ParMETIS.</p>
 <ul>
@@ -213,7 +208,7 @@ General Notes</h1>
 <p><img src="figs/kway_metis2.png" alt="Agglomerated mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = kway_metis</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 6. bisect_metis</h1>
 <p>Hierarchical agglomerated meshes generated by repeated ParMETIS bisection.</p>
 <ul>
@@ -225,7 +220,7 @@ General Notes</h1>
 <p><img src="figs/bisect_metis2.png" alt="Agglomerated mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = bisect_metis</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 7. bisect_kmeans</h1>
 <p>Hierarchical agglomerated meshes generated by repeated k-means bisection.</p>
 <ul>
@@ -237,7 +232,7 @@ General Notes</h1>
 <p><img src="figs/bisect_kmeans3.png" alt="Agglomerated mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = bisect_kmeans</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 8. bisect_gnn</h1>
 <p>Hierarchical agglomerated meshes generated by a graph neural network model.</p>
 <ul>
@@ -249,7 +244,7 @@ General Notes</h1>
 <p><img src="figs/bisect_gnn3.png" alt="Agglomerated mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = bisect_gnn</code>, Dirichlet boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 9. rect_tri_periodic</h1>
 <p>Periodic structured meshes on <span class="tt">[0,1] x [0,1]</span>, split into triangles.</p>
 <ul>
@@ -262,7 +257,7 @@ General Notes</h1>
 <p><img src="figs/rect_tri_periodic3.png" alt="Rectangular periodic triangular mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = rect_tri_periodic</code>, periodic boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 10. rect_sq_periodic</h1>
 <p>Periodic structured meshes on <span class="tt">[0,1] x [0,1]</span>, using square cells.</p>
 <ul>
@@ -275,7 +270,7 @@ General Notes</h1>
 <p><img src="figs/rect_sq_periodic3.png" alt="Rectangular periodic squared mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = rect_sq_periodic</code>, periodic boundary conditions. </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 11. voronoi_periodic</h1>
 <p>Periodic polygonal meshes read from pre-saved Voronoi-style files.</p>
 <ul>
@@ -289,21 +284,21 @@ General Notes</h1>
 <p><img src="figs/voronoi_periodic3.png" alt="Periodic Voronoi mesh" width="200" class="inline"/> </p>
 <p>Figure: <code>mesh_kind = voronoi_periodic</code>, periodic boundary conditions. </p>
 <hr  />
- <h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Visualization</h1>
 <p>To visualize the meshes, open the mesh in Paraview and select in visualization Properties a representation in "Wireframe" or "Surface with Edges".</p>
 <p>To label the mesh with cell or vertex indices, select the "Find Data" (shortcut 'v') and use the options to filter the cell/vertex indexes to be shown.</p>
 <p><img src="figs/paraview-index.png" alt="Paraview data selection" width="500" class="inline"/> </p>
 <p>Figure: Paraview visualization with data find tool. </p>
 <hr  />
- <h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Accessing mesh info in code (cells, neighbors, vertices)</h1>
 <p>In this Laplacian example, mesh access is done through two complementary objects:</p>
 <ul>
 <li><span class="tt">mesh</span> (topology/connectivity, e.g. number of cells, neighbors)</li>
 <li><span class="tt">cell_manager</span> (geometric cell objects, e.g. diameter, measure, vertex coords)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Topology-level access from mesh</h2>
 <p>Use the mesh object directly when you need IDs and connectivity:</p>
 <div class="fragment"><div class="line"><span class="comment">// Number of cells in the mesh</span></div>
@@ -329,7 +324,7 @@ Topology-level access from mesh</h2>
 <div class="line">              &lt;&lt; <span class="stringliteral">&quot;: (&quot;</span> &lt;&lt; p[0] &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; p[1] &lt;&lt; <span class="stringliteral">&quot;)\n&quot;</span>;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 DualMaps</h3>
 <p>In Vulpes, <span class="tt">getDualMap()</span> is the mesh dual graph, stored as a CRS map from cell id to neighboring cell ids.</p>
 <ul>
@@ -364,7 +359,7 @@ DualMaps</h3>
 <li><span class="tt">getCellToFacetMap()</span> (cell to facet ids)</li>
 <li><span class="tt">getFacetToCellMap()</span> (facet to the two adjacent cells)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Geometry-level access from CellManager</h2>
 <p>Use <span class="tt">CellManager</span> when you need geometric quantities already used by the DG pipeline (measure, diameter, local face geometry, etc.).</p>
 <div class="fragment"><div class="line">assemble::CellManager cell_manager(mesh, fe_space);</div>
@@ -387,7 +382,7 @@ Geometry-level access from CellManager</h2>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;area=&quot;</span> &lt;&lt; area &lt;&lt; <span class="stringliteral">&quot;, diameter=&quot;</span> &lt;&lt; hK &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Quick guideline</h3>
 <ul>
 <li>Use <span class="tt">mesh</span> for IDs, adjacency, and raw connectivity maps.</li>
@@ -398,7 +393,7 @@ Quick guideline</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Periodic topology workflow (open/closed)</h3>
 <p>For periodic meshes, two concepts are really important:</p><ul>
 <li>Open mesh topology: this means the mesh has ghost cells at its borders, so the mesh can be imported and exported to be viewed in Paraview and interfaced with other software.</li>

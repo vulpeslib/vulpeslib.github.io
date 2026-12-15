@@ -11,11 +11,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -26,7 +22,6 @@
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -38,7 +33,7 @@
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -148,37 +143,38 @@ $(function(){initNavTree('gauss_8hpp_source.html','',''); });
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><a class="code hl_typedef" href="namespacevulpes_1_1qrule.html#aa6fbbe35f1eb310dcd7cfb14c92ec1ef">QuadratureRule1Dmp</a> <a class="code hl_function" href="namespacevulpes_1_1qrule.html#acf808d810fe514bf8cf0c6a3229ff4a2">gmpGaussLobattoQuadrature</a>(</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    std::size_t n, std::size_t precision = 256);</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="keyword">template</span> &lt;std::<span class="keywordtype">size_t</span> dim, <span class="keyword">typename</span> T&gt;</div>
-<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="namespacevulpes_1_1qrule.html#a08f90f4c63ab870c7f01fc4258f994ed">  106</a></span><a class="code hl_struct" href="structvulpes_1_1qrule_1_1QuadratureRule.html">QuadratureRule&lt;T, dim&gt;</a> <a class="code hl_function" href="namespacevulpes_1_1qrule.html#a08f90f4c63ab870c7f01fc4258f994ed">buildTensorQuadrature</a>(</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacevulpes_1_1qrule.html#aab08f1c3e20b6209099b867d841ac8ca">QuadratureRule1D&lt;T&gt;</a>&amp; rule1d) {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (dim == 1) {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">return</span> rule1d;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  }</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  <a class="code hl_struct" href="structvulpes_1_1qrule_1_1QuadratureRule.html">QuadratureRule&lt;T, dim&gt;</a> rule;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="keyword">const</span> std::size_t size_1d = rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>.size();</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="keyword">const</span> std::size_t size_nd = <a class="code hl_function" href="namespacevulpes_1_1vmath.html#a2b17e16df3a08f27fff0aa30c875555b">vmath::upow</a>(size_1d, dim);</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>.resize(size_nd);</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; size_nd; ++i) {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[i].weight = T(1);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="comment">// this is like writing `i` in radix `size_1d`</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    std::size_t idx = i;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">for</span> (std::size_t d = 0; d &lt; dim; ++d) {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>      std::size_t digit = idx % size_1d;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>      idx /= size_1d;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>      rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[i].weight *= rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[digit].weight;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>      rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[i].point[d] = rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[digit].point[0];</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>  }</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  <span class="keywordflow">return</span> rule;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>}</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keyword">template</span> &lt;std::<span class="keywordtype">size_t</span> dim, <span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="namespacevulpes_1_1qrule.html#a08f90f4c63ab870c7f01fc4258f994ed">  107</a></span><a class="code hl_struct" href="structvulpes_1_1qrule_1_1QuadratureRule.html">QuadratureRule&lt;T, dim&gt;</a> <a class="code hl_function" href="namespacevulpes_1_1qrule.html#a08f90f4c63ab870c7f01fc4258f994ed">buildTensorQuadrature</a>(</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacevulpes_1_1qrule.html#aab08f1c3e20b6209099b867d841ac8ca">QuadratureRule1D&lt;T&gt;</a>&amp; rule1d) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (dim == 1) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">return</span> rule1d;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <a class="code hl_struct" href="structvulpes_1_1qrule_1_1QuadratureRule.html">QuadratureRule&lt;T, dim&gt;</a> rule;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a0edb88c1e8aee56cc5cf60b25931263a">degree</a> = rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a0edb88c1e8aee56cc5cf60b25931263a">degree</a>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  <span class="keyword">const</span> std::size_t size_1d = rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>.size();</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="keyword">const</span> std::size_t size_nd = <a class="code hl_function" href="namespacevulpes_1_1vmath.html#a2b17e16df3a08f27fff0aa30c875555b">vmath::upow</a>(size_1d, dim);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>.resize(size_nd);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; size_nd; ++i) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[i].weight = T(1);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="comment">// this is like writing `i` in radix `size_1d`</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    std::size_t idx = i;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">for</span> (std::size_t d = 0; d &lt; dim; ++d) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>      std::size_t digit = idx % size_1d;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>      idx /= size_1d;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>      rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[i].weight *= rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[digit].weight;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>      rule.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[i].point[d] = rule1d.<a class="code hl_variable" href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">nodes</a>[digit].point[0];</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    }</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>  }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <span class="keywordflow">return</span> rule;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>}</div>
 </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>}  <span class="comment">// namespace qrule</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>}  <span class="comment">// namespace vulpes</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="preprocessor">#endif  </span><span class="comment">// VULPES_QUADRATURE_GAUSS_HPP_</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}  <span class="comment">// namespace qrule</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}  <span class="comment">// namespace vulpes</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="preprocessor">#endif  </span><span class="comment">// VULPES_QUADRATURE_GAUSS_HPP_</span></div>
 <div class="ttc" id="anamespacevulpes_1_1qrule_html"><div class="ttname"><a href="namespacevulpes_1_1qrule.html">vulpes::qrule</a></div><div class="ttdef"><b>Definition</b> gauss.cpp:39</div></div>
-<div class="ttc" id="anamespacevulpes_1_1qrule_html_a08f90f4c63ab870c7f01fc4258f994ed"><div class="ttname"><a href="namespacevulpes_1_1qrule.html#a08f90f4c63ab870c7f01fc4258f994ed">vulpes::qrule::buildTensorQuadrature</a></div><div class="ttdeci">QuadratureRule&lt; T, dim &gt; buildTensorQuadrature(const QuadratureRule1D&lt; T &gt; &amp;rule1d)</div><div class="ttdoc">Constructs a tensor-product quadrature rule from a 1D quadrature rule.</div><div class="ttdef"><b>Definition</b> gauss.hpp:106</div></div>
+<div class="ttc" id="anamespacevulpes_1_1qrule_html_a08f90f4c63ab870c7f01fc4258f994ed"><div class="ttname"><a href="namespacevulpes_1_1qrule.html#a08f90f4c63ab870c7f01fc4258f994ed">vulpes::qrule::buildTensorQuadrature</a></div><div class="ttdeci">QuadratureRule&lt; T, dim &gt; buildTensorQuadrature(const QuadratureRule1D&lt; T &gt; &amp;rule1d)</div><div class="ttdoc">Constructs a tensor-product quadrature rule from a 1D quadrature rule.</div><div class="ttdef"><b>Definition</b> gauss.hpp:107</div></div>
 <div class="ttc" id="anamespacevulpes_1_1qrule_html_a26941ef29304bec3f440a7dde07eb9bb"><div class="ttname"><a href="namespacevulpes_1_1qrule.html#a26941ef29304bec3f440a7dde07eb9bb">vulpes::qrule::gmpGaussLegendreQuadrature</a></div><div class="ttdeci">QuadratureRule1Dmp gmpGaussLegendreQuadrature(std::size_t n, std::size_t precision)</div><div class="ttdoc">Computes a Gauss-Legendre quadrature rule with arbitrary precision.</div><div class="ttdef"><b>Definition</b> gauss.cpp:41</div></div>
 <div class="ttc" id="anamespacevulpes_1_1qrule_html_aa6fbbe35f1eb310dcd7cfb14c92ec1ef"><div class="ttname"><a href="namespacevulpes_1_1qrule.html#aa6fbbe35f1eb310dcd7cfb14c92ec1ef">vulpes::qrule::QuadratureRule1Dmp</a></div><div class="ttdeci">QuadratureRule1D&lt; mpf_class &gt; QuadratureRule1Dmp</div><div class="ttdef"><b>Definition</b> gauss.hpp:39</div></div>
 <div class="ttc" id="anamespacevulpes_1_1qrule_html_aab08f1c3e20b6209099b867d841ac8ca"><div class="ttname"><a href="namespacevulpes_1_1qrule.html#aab08f1c3e20b6209099b867d841ac8ca">vulpes::qrule::QuadratureRule1D</a></div><div class="ttdeci">QuadratureRule&lt; T, 1 &gt; QuadratureRule1D</div><div class="ttdoc">Alias for a 1-dimensional quadrature rule.</div><div class="ttdef"><b>Definition</b> qrule.hpp:83</div></div>
@@ -187,6 +183,7 @@ $(function(){initNavTree('gauss_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacevulpes_html"><div class="ttname"><a href="namespacevulpes.html">vulpes</a></div><div class="ttdef"><b>Definition</b> cell_manager.hpp:38</div></div>
 <div class="ttc" id="aqrule_8hpp_html"><div class="ttname"><a href="qrule_8hpp.html">qrule.hpp</a></div></div>
 <div class="ttc" id="astructvulpes_1_1qrule_1_1QuadratureRule_html"><div class="ttname"><a href="structvulpes_1_1qrule_1_1QuadratureRule.html">vulpes::qrule::QuadratureRule</a></div><div class="ttdoc">Represents a quadrature rule consisting of a set of points and associated weights.</div><div class="ttdef"><b>Definition</b> qrule.hpp:69</div></div>
+<div class="ttc" id="astructvulpes_1_1qrule_1_1QuadratureRule_html_a0edb88c1e8aee56cc5cf60b25931263a"><div class="ttname"><a href="structvulpes_1_1qrule_1_1QuadratureRule.html#a0edb88c1e8aee56cc5cf60b25931263a">vulpes::qrule::QuadratureRule::degree</a></div><div class="ttdeci">std::size_t degree</div><div class="ttdoc">Polynomial degree of accuracy of the rule.</div><div class="ttdef"><b>Definition</b> qrule.hpp:73</div></div>
 <div class="ttc" id="astructvulpes_1_1qrule_1_1QuadratureRule_html_a539e7c059c883b5d72added2ff7351cf"><div class="ttname"><a href="structvulpes_1_1qrule_1_1QuadratureRule.html#a539e7c059c883b5d72added2ff7351cf">vulpes::qrule::QuadratureRule::nodes</a></div><div class="ttdeci">std::vector&lt; QuadraturePoint&lt; T, Dim &gt; &gt; nodes</div><div class="ttdoc">List of quadrature points.</div><div class="ttdef"><b>Definition</b> qrule.hpp:71</div></div>
 <div class="ttc" id="avmath_8hpp_html"><div class="ttname"><a href="vmath_8hpp.html">vmath.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -1,10 +1,5 @@
 var NAVTREEINDEX28 =
 {
-"structvulpes_1_1geometry_1_1MeshTag.html":[4,0,2,5,22],
-"structvulpes_1_1geometry_1_1MeshTag.html#a0787e22d8218f850c9af7e986e814984":[3,0,3,5,25,0],
-"structvulpes_1_1geometry_1_1MeshTag.html#a0787e22d8218f850c9af7e986e814984":[4,0,2,5,22,0],
-"structvulpes_1_1geometry_1_1MeshTag.html#a36ea5e05ee55edcfbc0816514d35183a":[3,0,3,5,25,1],
-"structvulpes_1_1geometry_1_1MeshTag.html#a36ea5e05ee55edcfbc0816514d35183a":[4,0,2,5,22,1],
 "structvulpes_1_1geometry_1_1MeshTag.html#a383b68b20a05a73df24c25de080c200f":[3,0,3,5,25,2],
 "structvulpes_1_1geometry_1_1MeshTag.html#a383b68b20a05a73df24c25de080c200f":[4,0,2,5,22,2],
 "structvulpes_1_1geometry_1_1MeshTag.html#a8f96b9aed1fbbb16d1a6a5d3ba20aaa9":[3,0,3,5,25,3],
@@ -249,5 +244,10 @@ var NAVTREEINDEX28 =
 "structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#abe6cc7494753147057d2741eacb94cd9":[4,0,2,1,6,6],
 "structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#acd1b9b0b6056a09633bba45019607bfe":[3,0,3,1,6,0],
 "structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#acd1b9b0b6056a09633bba45019607bfe":[4,0,2,1,6,0],
-"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#ad088df03088fb916c2fc8e15821e424e":[3,0,3,1,6,8]
+"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#ad088df03088fb916c2fc8e15821e424e":[3,0,3,1,6,8],
+"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#ad088df03088fb916c2fc8e15821e424e":[4,0,2,1,6,8],
+"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#aeedacbda068974d47dbf77d4361093fa":[3,0,3,1,6,3],
+"structvulpes_1_1scipy_1_1RectRectDistanceTracker.html#aeedacbda068974d47dbf77d4361093fa":[4,0,2,1,6,3],
+"structvulpes_1_1scipy_1_1Rectangle.html":[3,0,3,1,4],
+"structvulpes_1_1scipy_1_1Rectangle.html":[4,0,2,1,4]
 };

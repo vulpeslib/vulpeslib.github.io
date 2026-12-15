@@ -11,11 +11,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -33,7 +29,6 @@ MathJax.Hub.Config({
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -45,7 +40,7 @@ MathJax.Hub.Config({
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -115,7 +110,7 @@ $(function(){initNavTree('tutorials_05_Shallow_Water_DG.html','',''); });
 <p>Author: Pedro Peixoto <a href="#" onclick="location.href='mai'+'lto:'+'ppe'+'ix'+'oto'+'@u'+'sp.'+'br'; return false;">ppeix<span class="obfuscator">.nosp@m.</span>oto@<span class="obfuscator">.nosp@m.</span>usp.b<span class="obfuscator">.nosp@m.</span>r</a></p>
 <p>This tutorial describes the Discontinuous Galerkin (DG) solver for the linearised shallow water equations assembled in <a href="examples/assembly/shallow_water/swe_assembly.hpp">examples/assembly/shallow_water/swe_assembly.hpp</a>.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 1) The Linearised Shallow Water Equations</h1>
 <p>The shallow water equations model the depth-averaged flow of a thin fluid layer. Linearising around a rest state of constant depth \(h_0\) and zero velocity gives the system</p>
 <p class="formulaDsp">
@@ -139,7 +134,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 </p>
 <p>The equations are solved on the biperiodic unit square \([0,1]^2\) with initial condition \(\mathbf{U}(0,x) = \mathbf{U}_0(x)\).</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 2) DG Weak Formulation</h1>
 <p>Let \(\mathcal{T}_h\) be a mesh and let</p>
 <p class="formulaDsp">
@@ -164,9 +159,9 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 </p>
 <p>where \(M\) is the block-diagonal mass matrix and \(A\) is the advection operator assembled from volume and face contributions.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 3) Upwind (Godunov) Numerical Flux</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 3.1 The Upwind Flux and its Central + Dissipation Form</h2>
 <p>For a linear hyperbolic system, the exact Godunov flux (exact Riemann solver) coincides with the upwind flux and with the Roe flux, since all three reduce to the same expression when the flux Jacobian is constant:</p>
 <p class="formulaDsp">
@@ -182,7 +177,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 \]
 </p>
 <p>The central part uses the same 4 nonzero entries as the volume operator and the dissipation part has a simple closed form (Section 3.3), so no eigendecomposition is needed at runtime.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 3.2 The A(n) Matrix</h2>
 <p>Combining the Jacobians with the normal \(n = (n_x, n_y)\):</p>
 <p class="formulaDsp">
@@ -193,7 +188,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 \]
 </p>
 <p>This has 4 nonzero entries, corresponding to the blocks \((h,u)\), \((h,v)\), \((u,h)\), and \((v,h)\).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 3.3 The |A(n)| Matrix</h2>
 <p>The eigenvalues of \(A(n)\) are \(\lambda = c, -c, 0\) where \(c = \sqrt{g h_0}\). Rotating to the normal/tangential frame and back gives</p>
 <p class="formulaDsp">
@@ -205,9 +200,9 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 </p>
 <p>This matrix is block-diagonal between \(h\) and \((u,v)\), has 5 nonzero entries, and satisfies \(|A(-n)| = |A(n)|\) (it is even in \(n\)). The last property means the diag/neigh sign convention for the dissipation term is the same as for the central term (see Section 4).</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 4) Cell-wise Assembly Matching the Vulpes Code</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 4.1 Volume Term</h2>
 <p>The volume contribution for cell \(K\) is</p>
 <p class="formulaDsp">
@@ -230,7 +225,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">\((v, h)\)  </td><td class="markdownTableBodyNone">\(\int_K g\,\frac{\partial v_v}{\partial y}\,h\,dK\)  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 4.2 Face Flux</h2>
 <p>Substituting the Godunov flux and using the sign convention that the face integral contributes with a minus sign to the right-hand side gives two face forms per nonzero entry of \(A(n)\) and \(|A(n)|\):</p>
 <p class="formulaDsp">
@@ -267,9 +262,9 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 \]
 </p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 5) Code Structure</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 5.1 Physics: ShallowWaterPhysics</h2>
 <p>Defined in <a href="examples/assembly/shallow_water/swe_physics.hpp">examples/assembly/shallow_water/swe_physics.hpp</a>.</p>
 <ul>
@@ -278,7 +273,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 <li><span class="tt">waveSpeed()</span> returns \(c = \sqrt{g h_0}\).</li>
 <li><span class="tt">exactStateAtPoint(pt, t)</span> returns the time-dependent exact solution for supported benchmarks (see Section 6).</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 5.2 Assembly: DGAssembly::assembleSystem()</h2>
 <p>Defined in <a href="examples/assembly/shallow_water/swe_assembly.hpp">examples/assembly/shallow_water/swe_assembly.hpp</a>.</p>
 <p>The assembly builds two matrices:</p>
@@ -295,7 +290,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 </ul>
 <p>The normal-dependent coefficients \(n_x\), \(n_y\) are built by projecting <span class="tt">fe::normal(fe_space)</span> onto the Cartesian unit vectors via <span class="tt">fe::inner</span>. All scalar coefficients ( \(c_{A,01}\), \(c_{D,11}\), etc.) are composed from these using <span class="tt">operator*</span> on FE expressions &ndash; no new framework classes needed.</p>
 <p>The <span class="tt">fe::inner_block&lt;TestComp, TrialComp&gt;</span> expression selects a single \((I, J)\) block of the local matrix, returning <span class="tt">void()</span> for all other blocks so that the integrator skips them. <span class="tt">operator+</span> on two such expressions (enabled by a fix to <span class="tt">FeExpressionSum</span>) accumulates contributions to different blocks in a single pass.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 5.3 Time Integration</h2>
 <p>The semi-discrete system \(M\,\dot{\mathbf{U}} = A\,\mathbf{U}\) is advanced by a 4th-order Runge-Kutta scheme in <a href="examples/assembly/shallow_water/rk4_integrator.hpp">examples/assembly/shallow_water/rk4_integrator.hpp</a>.</p>
 <p>The time step is computed from the CFL condition</p>
@@ -304,7 +299,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 \]
 </p>
 <p>where \(c_{\max} = \max(|c_{\mathrm{bg}}|, c)\) combines the background advection speed and the gravity wave speed.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 5.4 Configuration</h2>
 <p>All run parameters are set in <a href="examples/assembly/shallow_water/swe_parameters.json">examples/assembly/shallow_water/swe_parameters.json</a>.</p>
 <p>Key fields:</p>
@@ -329,7 +324,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 <td class="markdownTableBodyNone"><span class="tt">benchmark</span>  </td><td class="markdownTableBodyNone">named preset; overrides physics and \(T_{\mathrm{final}}\)  </td></tr>
 </table>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 6) Benchmark: linear_plane_wave</h1>
 <p>The <span class="tt">linear_plane_wave</span> benchmark sets \(g = h_0 = 1\) (wave speed \(c = 1\)) and uses a single Fourier mode as initial condition:</p>
 <p class="formulaDsp">
@@ -348,7 +343,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 </p>
 <p>where \(\omega = 2\pi c\). The period \(T = 1/c\) is set automatically as <span class="tt">T_final</span>. Running with <span class="tt">do_convergence: true</span> gives clean \(O(h^{p+1})\) convergence in the integration-based L2 error for all three fields.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 7) Example Run</h1>
 <p>The configuration below runs a cosine-pulse initial condition on a Voronoi periodic mesh at polynomial order 3 for qualitative visualization (no convergence loop, no benchmark override):</p>
 <div class="fragment"><div class="line">{</div>
@@ -381,7 +376,7 @@ A_y = \begin{pmatrix} 0 &amp; 0 &amp; h_0 \\ 0 &amp; 0 &amp; 0 \\ g &amp; 0 &amp
 </div><!-- fragment --><p>Snapshots of the height field \(h\) at \(t = 0.0\) and \(t= 1.0\) (Voronoi mesh, \(p = 3\), <span class="tt">convergence_levels = 5</span>):</p>
 <p><img src="figs/swe_cosine_pulse_h_ic.png" alt="h at t=0.0" width="48%" class="inline"/> <img src="figs/swe_cosine_pulse_h_t1.png" alt="h at t=1.0" width="48%" class="inline"/></p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 8) Running the Solver</h1>
 <p>From the build directory:</p>
 <div class="fragment"><div class="line">./swe_main ../examples/assembly/shallow_water/swe_parameters.json</div>

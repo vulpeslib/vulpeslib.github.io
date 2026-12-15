@@ -11,11 +11,7 @@
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="doxygen-awesome-vulpes.js"></script>
-<script type="text/javascript">
-  DoxygenAwesomeDarkModeToggle.init()
-</script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
@@ -33,7 +29,6 @@ MathJax.Hub.Config({
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
-<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-vulpes.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
@@ -45,7 +40,7 @@ MathJax.Hub.Config({
   <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Vulpes
-   &#160;<span id="projectnumber">0.1.0</span>
+   &#160;<span id="projectnumber">1.0.0</span>
    </div>
    <div id="projectbrief">Versatile and parallel compUtational Library for high-order discontinuous Polytopal Element Simulations</div>
   </td>
@@ -112,13 +107,38 @@ $(function(){initNavTree('developers_guide_workflows.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2vulpes_2vulpes_2doc_2developers-guide_2workflows_2index"></a></p>
-<p>We employ GitHub workflows to check code quality and automate tasks. The workflows are set up as <span class="tt">.yml</span> files in the folder <span class="tt">.github/workflows</span> If you are interested in testing locally a workflow before pushing it use <a href="https://nektosact.com/installation/index.html">Act</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
+<p>We employ GitHub Actions workflows to check code quality and automate tasks. The workflows are defined as <span class="tt">.yml</span> files in <span class="tt">.github/workflows/</span>:</p>
+<ul>
+<li><span class="tt">build-publish-docker-image.yml</span></li>
+<li><span class="tt">build-publish-docs.yml</span></li>
+<li><span class="tt">run-tests-debug.yml</span></li>
+<li><span class="tt">run-tests-pr-debug.yml</span></li>
+<li><span class="tt">run-tests-release.yml</span></li>
+<li><span class="tt">run-format-checks.yml</span></li>
+<li><span class="tt">run-static-checks.yml</span></li>
+</ul>
+<p>To test workflows locally before pushing, use <a href="https://nektosact.com/installation/index.html">Act</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
 Build devcontainer</h1>
-<p>The workflow <span class="tt">build-publish-docker-image</span> automatically builds the Docker image of the devcontainer and pushed it to the GitHub registry of the Vulpes organization each time <span class="tt">.devcontainer/Dockerfile</span> changes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
+<p>The workflow <span class="tt">build-publish-docker-image.yml</span> automatically builds and publishes three specialized Docker images (<span class="tt">build</span>, <span class="tt">quality</span>, and <span class="tt">docs</span>) to GitHub Container Registry (GHCR) when the Dockerfile or the workflow itself changes on <span class="tt">main</span>. It can also be triggered manually.</p>
+<p>All images share a common Ubuntu 26.04 base and follow this dependency hierarchy:</p>
+<div class="fragment"><div class="line">base ─┬─ build ── quality ── dev</div>
+<div class="line">      └─ docs</div>
+</div><!-- fragment --><p>Each stage inherits the dependencies of its parent: <span class="tt">build</span> adds GCC 14, MPI, and numerical libraries for compilation and testing; <span class="tt">quality</span> adds formatting and static-analysis tools; <span class="tt">docs</span> adds documentation tools without build dependencies.</p>
+<p>The <span class="tt">dev</span> stage extends <span class="tt">quality</span> with documentation tools and additional development utilities, providing the full development environment to use locally. Only <span class="tt">build</span>, <span class="tt">quality</span>, and <span class="tt">docs</span> are published for CI.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
+Tests and code quality</h1>
+<p>Pull requests automatically trigger Debug tests, formatting checks, and static analysis when relevant files change.</p>
+<p>Pushes to <span class="tt">main</span> trigger Debug tests with coverage and Release tests when relevant source or test files change. Formatting and static checks also run when relevant files change.</p>
+<p>Debug tests use AddressSanitizer and LeakSanitizer. See <a class="el" href="developers_guide_compile_options.html">Compile options</a> for configuration details.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md172"></a>
 Website deploy</h1>
-<p>The workflow <span class="tt">build-publish-docs</span> automatically builds and deploy the documentation of the library to the GitHub page of the organization. The website is built with Doxygen and includes various <a href="https://doxygen.nl/manual/additional.html">additional documentation</a>, such as this page. </p>
+<p>The workflow <span class="tt">build-publish-docs.yml</span> automatically builds and deploys the Doxygen documentation when relevant files change on <span class="tt">main</span>. It can also be triggered manually.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
+Publishing</h1>
+<p>Documentation and coverage reports use temporary credentials generated by the GitHub App <span class="tt">vulpes-ci-publisher</span>. Docker images instead use <span class="tt">GITHUB_TOKEN</span> with <span class="tt">packages: write</span> permission.</p>
+<p>CI authentication and automated publishing are managed centrally by the Vulpes organization administrators. Contributors are not required to configure GitHub Apps, credentials, or publishing permissions.</p>
+<p>Never commit private keys to the repository. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
