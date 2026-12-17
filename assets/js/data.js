@@ -66,7 +66,7 @@ window.VULPES = {
       caption: "Solution of a 3D linear elasticity problem on polygonal meshes.",
       image: "assets/img/gallery/elas_shear_example_p3.png",
       video: "",
-      link: "doc/tutorials/03_Elasticity_Assembly.md",
+      link: "doc/tutorials_03_Elasticity_Assembly.html",
     },
     {
       title: "A tool for material-aware agglomeration",
